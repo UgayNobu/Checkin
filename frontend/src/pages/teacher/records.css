@@ -231,7 +231,7 @@
 
 /* ----- Top row ----- */
 .rec-top{display:flex;justify-content:space-between;align-items:center}
-.rec-back{padding:0;background:none;border:0;font-size:13px;font-weight:700;cursor:pointer}
+.rec-back{display:block;align-self:flex-start;text-align:left;width:max-content;padding:0;margin:0 auto 8px 0;background:none;border:0;color:#0f6cbf;font:inherit;font-size:14px;cursor:pointer}
 .rec-back:hover{text-decoration:underline}
 .rec-dl{
   padding:6px 18px;
@@ -245,6 +245,8 @@
 .rec-dl:disabled{background:#9aa3b8;cursor:not-allowed}
 
 /* ----- Title ----- */
+.rec-title{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.rec-title .rec-dl{flex-shrink:0}
 .rec-title h2{margin:0 0 4px;font-size:20px}
 .rec-title small{color:#6a737b;font-size:13px}
 
