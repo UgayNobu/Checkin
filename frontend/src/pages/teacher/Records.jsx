@@ -159,14 +159,14 @@ export function RecordStudents() {
 
   return (
     <div className="recs">
-      <div className="rec-top">
-        <button className="rec-back" onClick={() => nav('/records' + qs)}>&lt; back</button>
-        <button className="rec-dl" onClick={download} disabled={!shown.length}>Download</button>
-      </div>
+      <button className="rec-back" onClick={() => nav('/records' + qs)}>← Attendance Records</button>
 
       <div className="rec-title">
-        <h2>{mod ? `${mod.code} – ${mod.name}` : 'Module'}</h2>
-        <small>Every class session. Click View to see each student.</small>
+        <div>
+          <h2>{mod ? `${mod.code} – ${mod.name}` : 'Module'}</h2>
+          <small>Every class session. Click View to see each student.</small>
+        </div>
+        <button className="rec-dl" onClick={download} disabled={!shown.length}>Download</button>
       </div>
 
       <div className="rec-bar">
@@ -264,7 +264,7 @@ export function RecordStudent() {
   if (err && !data) {
     return (
       <div className="recs">
-        <button className="rec-back" onClick={() => nav('/records/' + id + qs)}>&lt; back</button>
+        <button className="rec-back" onClick={() => nav('/records/' + id + qs)}>← All sessions</button>
         <p className="rec-err">{err}</p>
       </div>
     );
@@ -285,12 +285,10 @@ export function RecordStudent() {
 
   return (
     <div className="recs">
-      <div className="rec-top">
-        <button className="rec-back" onClick={() => nav('/records/' + id + qs)}>&lt; back</button>
-        <button className="rec-dl" onClick={download} disabled={!rows.length}>Download</button>
-      </div>
+      <button className="rec-back" onClick={() => nav('/records/' + id + qs)}>← All sessions</button>
 
       <div className="rec-title">
+        <div>
         <h2>{data.session?.module?.code} – {data.session?.module?.name}</h2>
         <small>
           {niceDate(data.session?.date)} · <span className="rec-cap">{data.session?.type}</span> ·{' '}
@@ -299,6 +297,8 @@ export function RecordStudent() {
           {c.flagged > 0 && <> · <span className="rec-o">{c.flagged} to review</span></>}
           {data.session?.optional && <> · Optional class: doesn't count toward attendance</>}
         </small>
+        </div>
+        <button className="rec-dl" onClick={download} disabled={!rows.length}>Download</button>
       </div>
 
       {err && <p className="rec-err">{err}</p>}
